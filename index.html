@@ -69,7 +69,7 @@ h2{font-size:clamp(27px,4vw,38px);margin:7px 0 8px;letter-spacing:-1.1px}
 .info{background:#fff3f1;border-radius:14px;padding:13px 15px;color:#52657a;font-size:12px;line-height:1.5;margin:16px 0 20px}
 .form{display:grid;gap:13px}
 label{font-size:12px;font-weight:800;color:#536274;display:grid;gap:6px}
-input,textarea,select{border:1px solid #dbe2ea;border-radius:11px;padding:11px 12px;background:white;color:var(--ink);width:100%;outline:none}
+input,textarea,select{font-weight:400;border:1px solid #dbe2ea;border-radius:11px;padding:11px 12px;background:white;color:var(--ink);width:100%;outline:none}
 input:focus,textarea:focus,select:focus{border-color:#6e9cc8;box-shadow:0 0 0 3px #e7f1fa}
 textarea{min-height:100px;resize:vertical}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -95,6 +95,7 @@ footer{text-align:center;color:#8b98a8;font-size:11px;margin:40px 0 0}
 }
 @media(max-width:480px){.grid,.note-grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:15px}.encounter{min-height:165px}.encounter h4{font-size:17px}.note{min-height:155px;padding:14px 14px 40px}.note .snippet{font-size:12px}.row{grid-template-columns:1fr}}
 #gate{position:fixed;inset:0;z-index:40;background:linear-gradient(160deg,#b51232,#d9272e);display:grid;place-items:center;padding:18px;overflow:auto}.gatebox{background:#fff;border-radius:22px;padding:26px;width:min(420px,100%);box-shadow:var(--shadow)}.listrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.listrow .btn{padding:8px 12px}.code{font-family:ui-monospace,Menlo,monospace;font-size:18px;font-weight:800;letter-spacing:1px}.toast{z-index:60!important}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.chip{background:#fff0e2;border-radius:99px;padding:6px 11px;font-size:13px}.chip b{color:var(--blue);margin-left:4px}.bar{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:13px;margin-top:8px}.bar i{display:block;height:8px;border-radius:99px;background:var(--yellow);margin-top:4px}.panel-sub{font-size:12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin:14px 0 0}
 </style>
 </head>
 <body>
@@ -143,31 +144,15 @@ footer{text-align:center;color:#8b98a8;font-size:11px;margin:40px 0 0}
 
  <section class="view" id="faith">
   <div class="eyebrow">Mi momento con Dios · Miércoles</div><h2>Cuidemos nuestra fe 🙏</h2><p class="sub">Un ratito para frenar, escuchar y llevar la Palabra a nuestra vida.</p>
-  <article class="card" style="margin-top:22px">
-   <span class="number">ESTA SEMANA</span><h3 style="font-size:24px;margin:17px 0 8px">Aprender a confiar</h3>
-   <p style="font-size:17px;color:var(--blue);font-weight:750">«No tengas miedo, solamente tené fe». — Mc 5, 36</p>
-   <p style="line-height:1.7">A veces queremos tener todo resuelto y saber qué va a pasar. Jesús nos invita a confiar, incluso cuando el camino no está del todo claro. Confiar no significa que no tengamos miedo; significa animarnos a dar un paso sabiendo que no caminamos solos.</p>
-   <div style="background:#fff5f4;border-radius:14px;padding:16px;margin-top:17px"><strong>💭 Me pregunto</strong><p style="margin-bottom:0">¿Qué situación de mi vida necesito poner hoy en manos de Dios?</p></div>
-   <div style="margin-top:18px"><strong>🤍 Un momento personal</strong><p style="line-height:1.6">Hacé silencio un instante. Contale a Dios qué te preocupa, qué esperás y qué te cuesta. No hace falta encontrar las palabras perfectas.</p></div>
-   <div style="background:#fff0e2;border-radius:14px;padding:16px;margin-top:17px"><strong>🎯 Mi misión</strong><p style="margin-bottom:0">Esta semana, cuando algo te preocupe, frená un momento y repetí: «Jesús, confío en vos».</p></div>
-   <div style="border-top:1px solid var(--line);margin-top:20px;padding-top:17px"><strong>¿Qué palabra te llevás?</strong><p class="small">Una respuesta breve, solo si querés compartirla con el grupo.</p><div class="row"><input id="faithWord" maxlength="40" placeholder="Ej. Confianza, esperanza..."><button class="btn" id="saveFaith">Compartir palabra</button></div><p class="small" id="faithThanks"></p></div>
-  </article>
+  <div id="faithBox" style="margin-top:22px"></div>
  </section>
 
  <section class="view" id="discover">
   <div class="eyebrow">Historias que inspiran</div><h2>Descubriendo nuestra fe 🕊️</h2><p class="sub">Cada mes conocemos una historia desde distintos aspectos.</p>
-  <div class="card" style="margin-top:22px;background:linear-gradient(120deg,#fff0ef,#fff2e5)"><span class="number">TEMA DEL MES</span><h3 style="font-size:26px;margin:15px 0 5px">Don Bosco</h3><p class="sub">Una vida entregada a los jóvenes.</p></div>
-  <div class="section-head"><h3>El recorrido del mes</h3></div>
-  <div class="grid" id="monthGrid">
-   <article class="card"><span class="number">SEMANA 01</span><h3>Una infancia con sueños</h3><p class="sub">Conocemos a Juan Bosco, su familia y los primeros momentos que marcaron su vida.</p><p><strong>Para pensar:</strong> ¿Qué personas te ayudan a descubrir tus talentos?</p></article>
-   <article class="card"><span class="number">SEMANA 02</span><h3>Descubrir una vocación</h3><p class="sub">Su juventud, sus decisiones y el deseo de estar cerca de los jóvenes.</p><p><strong>Para pensar:</strong> ¿Qué cosas te hacen sentir que tu vida tiene sentido?</p></article>
-   <article class="card"><span class="number">SEMANA 03</span><h3>Una vida al servicio</h3><p class="sub">Su camino sacerdotal y la creación del oratorio.</p><p><strong>Para pensar:</strong> ¿Cómo podés hacer sentir acompañado a alguien?</p></article>
-   <article class="card"><span class="number">SEMANA 04</span><h3>Un legado que continúa</h3><p class="sub">La Familia Salesiana y una misión que sigue viva.</p><p><strong>Para pensar:</strong> ¿Qué huella te gustaría dejar en los demás?</p></article>
-  </div>
-  <div class="card" style="margin-top:18px"><strong>💬 Me quedo con...</strong><p class="small">Elegí una idea que te haya llamado la atención de Don Bosco.</p><div class="row"><select id="donBoscoChoice"><option value="">Elegí una idea</option><option>Su alegría</option><option>Su confianza en los jóvenes</option><option>Su perseverancia</option><option>Su fe</option><option>Su servicio</option></select><button class="btn" id="saveDiscover">Compartir</button></div><p class="small" id="discoverThanks"></p></div>
+  <div id="discoverBox"></div>
  </section>
- <section class="view" id="panel"><div class="eyebrow">Solo animadores</div><h2>Panel 🛠️</h2><p class="sub">Aprobá ingresos, generá códigos y gestioná a los animadores.</p><div class="form" id="panelBody" style="margin-top:22px"></div></section>
- <footer>CONFIR DB · Un camino que seguimos viviendo juntos 💛<br>Prototipo inicial para la comunidad salesiana.</footer>
+ <section class="view" id="panel"><div class="eyebrow">Solo animadores</div><h2>Panel 🛠️</h2><p class="sub">Aprobá ingresos, generá códigos, gestioná a los animadores y publicá el contenido de la semana.</p><div class="form" id="panelBody" style="margin-top:22px"></div></section>
+ <footer>CONFIR DB · Un camino que seguimos viviendo juntos 💛<br>Hecho para la comunidad salesiana.</footer>
 </main>
 <nav class="mobile-nav">
  <button data-goto="home"><b>⌂</b>Inicio</button><button data-goto="path"><b>♡</b>Camino</button><button data-goto="faith"><b>✧</b>Mi fe</button><button data-goto="discover"><b>☼</b>Descubrir</button><button data-goto="panel" id="panelNav" style="display:none"><b>⚙</b>Panel</button>
@@ -180,10 +165,11 @@ footer{text-align:center;color:#8b98a8;font-size:11px;margin:40px 0 0}
 const SB_URL="https://ybjeaaaccbdpyshbyttv.supabase.co",SB_KEY="sb_publishable_-P3JbzDsd0Q6sN1tFFTsCw_UjLWDh6q";
 const sb=supabase.createClient(SB_URL,SB_KEY);
 const $=s=>document.querySelector(s);
-let me=null,encounters=[],notes=[],photoUrls={},currentEncounter=null;
+let me=null,encounters=[],notes=[],photoUrls={},currentEncounter=null,pubs={faith:null,discover:null},responses=[];
 const isAnim=()=>!!me&&me.role==="animador";
 const COLORS=["yellow","blue","green","pink","purple"];
 const errMsg=e=>(e&&e.message)||"Algo salió mal. Probá de nuevo.";
+const baseUrl=()=>location.href.split("#")[0].split("?")[0];
 function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function dateFmt(d){if(!d)return "";return new Date(String(d).slice(0,10)+"T12:00:00").toLocaleDateString("es-AR",{day:"numeric",month:"long",year:"numeric"})}
 function toast(msg){let t=$("#toast");t.textContent=msg;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",3200)}
@@ -204,14 +190,17 @@ function gateLogin(){
  $("#animLink").onclick=ev=>{ev.preventDefault();gateAnimator()};
 }
 function gateAnimator(){
- gate(`<p class="sub" style="text-align:center;margin-bottom:14px">Te mandamos un enlace a tu Gmail para entrar, sin contraseña.</p><form class="form" id="mailForm"><label>Tu Gmail<input name="email" type="email" required autocomplete="email"></label><button class="btn">Enviar enlace</button></form><p class="small" style="text-align:center;margin-top:16px"><a href="#" id="backLink">Volver</a></p>`);
- $("#mailForm").onsubmit=async ev=>{ev.preventDefault();const b=ev.submitter;b.disabled=true;const {error}=await sb.auth.signInWithOtp({email:new FormData(ev.target).get("email").trim(),options:{emailRedirectTo:location.href.split("#")[0].split("?")[0]}});
+ gate(`<p class="sub" style="text-align:center;margin-bottom:14px">Entrá con tu cuenta de Google. Solo funciona si tu Gmail está en la lista de animadores.</p><button class="btn" id="googleBtn" style="width:100%">Entrar con Google</button><details style="margin-top:16px"><summary class="small" style="cursor:pointer">Prefiero recibir un enlace por mail</summary><form class="form" id="mailForm" style="margin-top:10px"><label>Tu Gmail<input name="email" type="email" required autocomplete="email"></label><button class="btn secondary">Enviar enlace</button></form></details><p class="small" style="text-align:center;margin-top:16px"><a href="#" id="backLink">Volver</a></p>`);
+ $("#googleBtn").onclick=async ev=>{const b=ev.target;b.disabled=true;const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:baseUrl()}});if(error){toast(errMsg(error));b.disabled=false}};
+ $("#mailForm").onsubmit=async ev=>{ev.preventDefault();const b=ev.submitter;b.disabled=true;const {error}=await sb.auth.signInWithOtp({email:new FormData(ev.target).get("email").trim(),options:{emailRedirectTo:baseUrl()}});
   if(error){toast(errMsg(error));b.disabled=false;return}
   gate('<div class="info">Listo. Revisá tu mail y tocá el enlace para entrar. Puede tardar un minuto; mirá también en spam.</div>')};
  $("#backLink").onclick=ev=>{ev.preventDefault();gateLogin()};
 }
 function gateWait(title,text){gate(`<div class="info"><strong>${title}</strong><br>${text}</div><div class="modal-actions" style="justify-content:center"><button class="btn secondary" id="recheck">Revisar de nuevo</button><button class="btn secondary" id="gateOut">Salir</button></div>`);$("#recheck").onclick=boot;$("#gateOut").onclick=logout}
 async function boot(){
+ const qs=new URLSearchParams(location.search+"&"+location.hash.slice(1)),oauthErr=qs.get("error_description");
+ if(oauthErr){history.replaceState(null,"",baseUrl());toast("No se pudo entrar: "+oauthErr)}
  const {data:{session}}=await sb.auth.getSession();
  if(!session)return gateLogin();
  if(!session.user.is_anonymous)await sb.rpc("claim_animator");
@@ -228,13 +217,19 @@ async function loadData(){
  const [e,n]=await Promise.all([sb.from("encounters").select("*").order("date",{ascending:false}),sb.from("notes").select("*").order("created_at")]);
  if(e.error||n.error){toast("No pudimos cargar los datos. Revisá tu conexión.");return}
  encounters=e.data;notes=n.data;photoUrls={};
+ const pr=await sb.from("publications").select("*").order("published_at",{ascending:false}).limit(30);
+ pubs={faith:null,discover:null};responses=[];
+ if(pr.error)console.warn("publications:",pr.error.message);
+ else{pubs.faith=pr.data.find(p=>p.kind==="faith")||null;pubs.discover=pr.data.find(p=>p.kind==="discover")||null;
+  const ids=[pubs.faith,pubs.discover].filter(Boolean).map(p=>p.id);
+  if(ids.length){const rr=await sb.from("responses").select("publication_id,author_id,answer").in("publication_id",ids);if(!rr.error)responses=rr.data}}
  const paths=notes.filter(x=>x.photo_path).map(x=>x.photo_path);
  if(paths.length){const {data}=await sb.storage.from("photos").createSignedUrls(paths,3600);(data||[]).forEach(d=>{if(d.signedUrl)photoUrls[d.path]=d.signedUrl})}
 }
 const notesOf=id=>notes.filter(n=>n.encounter_id===id);
-async function refresh(){await loadData();renderEncounters();renderLatest();if(currentEncounter&&$("#encounterDetail").classList.contains("active"))renderNotes()}
+async function refresh(){await loadData();renderEncounters();renderLatest();renderFaith();renderDiscover();if(currentEncounter&&$("#encounterDetail").classList.contains("active"))renderNotes()}
 function updateHeader(){$("#helloName").textContent=me?", "+me.name:"";$("#addEncounterBtn").style.display=isAnim()?"inline-block":"none";$("#panelTab").style.display=isAnim()?"":"none";$("#panelNav").style.display=isAnim()?"grid":"none"}
-async function startApp(){updateHeader();await loadData();renderEncounters();renderLatest()}
+async function startApp(){updateHeader();await loadData();renderEncounters();renderLatest();renderFaith();renderDiscover()}
 
 /* ---------- Pantallas ---------- */
 function renderEncounters(){
@@ -289,6 +284,46 @@ function showNote(n){
   if(n.photo_path)await sb.storage.from("photos").remove([n.photo_path]);closeModal();toast("Notita borrada");refresh()};
 }
 
+/* ---------- Contenido semanal ---------- */
+const respOf=p=>p?responses.filter(r=>r.publication_id===p.id):[];
+const myResp=p=>respOf(p).find(r=>r.author_id===me.id);
+const nl=t=>escapeHTML(t).replace(/\n/g,"<br>");
+function counts(list){const m=new Map();list.forEach(x=>{const k=x.trim().toLowerCase();if(!k)return;const o=m.get(k)||{label:x.trim(),n:0};o.n++;m.set(k,o)});return [...m.values()].sort((a,b)=>b.n-a.n)}
+const noContent=t=>`<div class="empty">${t}${isAnim()?"<br><br>Podés publicarlo desde el Panel 🛠️.":""}</div>`;
+function renderFaith(){
+ const box=$("#faithBox"),p=pubs.faith;
+ if(!p){box.innerHTML=noContent("Todavía no hay reflexión publicada esta semana.");return}
+ const d=p.data||{},mine=myResp(p),words=counts(respOf(p).map(r=>r.answer));
+ box.innerHTML=`<article class="card">
+  <span class="number">ESTA SEMANA · ${escapeHTML(dateFmt(p.published_at))}</span><h3 style="font-size:24px;margin:17px 0 8px">${escapeHTML(d.title)}</h3>
+  ${d.verse?`<p style="font-size:17px;color:var(--blue);font-weight:750">«${escapeHTML(d.verse)}»${d.ref?` — ${escapeHTML(d.ref)}`:""}</p>`:""}
+  ${d.body?`<p style="line-height:1.7">${nl(d.body)}</p>`:""}
+  ${d.question?`<div style="background:#fff5f4;border-radius:14px;padding:16px;margin-top:17px"><strong>💭 Me pregunto</strong><p style="margin-bottom:0">${nl(d.question)}</p></div>`:""}
+  ${d.personal?`<div style="margin-top:18px"><strong>🤍 Un momento personal</strong><p style="line-height:1.6">${nl(d.personal)}</p></div>`:""}
+  ${d.mission?`<div style="background:#fff0e2;border-radius:14px;padding:16px;margin-top:17px"><strong>🎯 Mi misión</strong><p style="margin-bottom:0">${nl(d.mission)}</p></div>`:""}
+  <div style="border-top:1px solid var(--line);margin-top:20px;padding-top:17px"><strong>¿Qué palabra te llevás?</strong><p class="small">Una respuesta breve, solo si querés compartirla con el grupo. Se muestra sin tu nombre.</p>
+   <div class="row"><input id="faithWord" maxlength="40" placeholder="Ej. Confianza, esperanza..." value="${escapeHTML(mine?mine.answer:"")}"><button class="btn" id="saveFaith">${mine?"Cambiar mi palabra":"Compartir palabra"}</button></div>
+   ${words.length?`<p class="small" style="margin:16px 0 0">Las palabras del grupo:</p><div class="chips">${words.map(w=>`<span class="chip">${escapeHTML(w.label)}${w.n>1?`<b>×${w.n}</b>`:""}</span>`).join("")}</div>`:""}
+  </div></article>`;
+}
+function renderDiscover(){
+ const box=$("#discoverBox"),p=pubs.discover;
+ if(!p){box.innerHTML='<div style="margin-top:22px">'+noContent("Todavía no hay tema del mes.")+"</div>";return}
+ const d=p.data||{},weeks=(d.weeks||[]).filter(w=>w&&w.title),opts=d.options||[],mine=myResp(p),rs=respOf(p),total=rs.length;
+ box.innerHTML=`<div class="card" style="margin-top:22px;background:linear-gradient(120deg,#fff0ef,#fff2e5)"><span class="number">TEMA DEL MES</span><h3 style="font-size:26px;margin:15px 0 5px">${escapeHTML(d.topic)}</h3><p class="sub">${escapeHTML(d.subtitle)}</p></div>
+  ${weeks.length?`<div class="section-head"><h3>El recorrido del mes</h3></div><div class="grid">${weeks.map((w,i)=>`<article class="card"><span class="number">SEMANA ${String(i+1).padStart(2,"0")}</span><h3>${escapeHTML(w.title)}</h3>${w.desc?`<p class="sub">${nl(w.desc)}</p>`:""}${w.think?`<p><strong>Para pensar:</strong> ${escapeHTML(w.think)}</p>`:""}</article>`).join("")}</div>`:""}
+  ${opts.length?`<div class="card" style="margin-top:18px"><strong>💬 Me quedo con...</strong><p class="small">Elegí la idea que más te haya llamado la atención.</p><div class="row"><select id="discoverChoice"><option value="">Elegí una idea</option>${opts.map(o=>`<option${mine&&mine.answer===o?" selected":""}>${escapeHTML(o)}</option>`).join("")}</select><button class="btn" id="saveDiscover">${mine?"Cambiar mi elección":"Compartir"}</button></div>
+   ${total?`<p class="small" style="margin:16px 0 0">Lo que eligió el grupo (${total}):</p>${opts.map(o=>{const n=rs.filter(r=>r.answer===o).length;return `<div class="bar"><div>${escapeHTML(o)}<i style="width:${Math.round(100*n/total)}%"></i></div><span class="small">${n}</span></div>`}).join("")}`:""}</div>`:""}`;
+}
+async function saveAnswer(kind,val,btn){
+ const p=pubs[kind];if(!p)return;btn.disabled=true;
+ const {error}=await sb.from("responses").upsert({publication_id:p.id,answer:val},{onConflict:"publication_id,author_id"});
+ if(error){toast(errMsg(error));btn.disabled=false;return}
+ toast("¡Gracias por compartir!");await refresh();
+}
+$("#faithBox").addEventListener("click",ev=>{if(ev.target.id!=="saveFaith")return;const v=$("#faithWord").value.trim();if(!v)return toast("Escribí una palabra primero");saveAnswer("faith",v,ev.target)});
+$("#discoverBox").addEventListener("click",ev=>{if(ev.target.id!=="saveDiscover")return;const v=$("#discoverChoice").value;if(!v)return toast("Elegí una idea primero");saveAnswer("discover",v,ev.target)});
+
 /* ---------- Panel de animadores ---------- */
 const fmtCode=c=>c.slice(0,5)+"-"+c.slice(5);
 async function renderPanel(){
@@ -297,8 +332,36 @@ async function renderPanel(){
  const row=(l,r)=>`<div class="listrow"><span>${l}</span><span>${r}</span></div>`;
  $("#panelBody").innerHTML=`<div class="card"><h3>Pendientes de aprobación</h3>${(p.data||[]).map(x=>row(escapeHTML(x.name),`<button class="btn" data-act="approve" data-id="${x.id}">Aprobar</button> <button class="btn secondary" data-act="reject" data-id="${x.id}">Rechazar</button>`)).join("")||'<p class="small">No hay solicitudes pendientes.</p>'}</div>
  <div class="card"><h3>Código de acceso</h3><div class="row"><select id="codeDays"><option value="3">Vale 3 días</option><option value="7" selected>Vale 7 días</option><option value="30">Vale 30 días</option></select><button class="btn" data-act="newcode">Generar código</button></div>${(c.data||[]).map(x=>row(`<span class="code">${fmtCode(x.code)}</span>`,`<span class="small">vence ${dateFmt(x.expires_at)}</span> <button class="btn secondary" data-act="delcode" data-id="${x.code}">Borrar</button>`)).join("")}</div>
- <div class="card"><h3>Animadores</h3>${(a.data||[]).map(x=>row(escapeHTML(x.email),`<button class="btn secondary" data-act="delanim" data-id="${escapeHTML(x.email)}">Quitar</button>`)).join("")}<div class="row" style="margin-top:12px"><input id="animMail" type="email" placeholder="Gmail del nuevo animador"><button class="btn" data-act="addanim">Agregar</button></div></div>`;
+ <div class="card"><h3>Animadores</h3>${(a.data||[]).map(x=>row(escapeHTML(x.email),`<button class="btn secondary" data-act="delanim" data-id="${escapeHTML(x.email)}">Quitar</button>`)).join("")}<div class="row" style="margin-top:12px"><input id="animMail" type="email" placeholder="Gmail del nuevo animador"><button class="btn" data-act="addanim">Agregar</button></div></div>
+ ${faithForm()}${discoverForm()}`;
 }
+const v_=(o,k)=>escapeHTML(o&&o[k]||"");
+function pubButtons(kind){return pubs[kind]?`<div class="modal-actions"><button class="btn secondary" value="update">Corregir la actual</button><button class="btn" value="new">Publicar como nueva</button></div><p class="small">“Corregir” mantiene las respuestas de los chicos. “Publicar como nueva” arranca de cero (la anterior queda guardada).</p>`:`<div class="modal-actions"><button class="btn" value="new">Publicar</button></div>`}
+function faithForm(){const d=pubs.faith&&pubs.faith.data;return `<form class="card form" id="faithForm"><h3>🙏 Reflexión del miércoles</h3>${pubs.faith?`<p class="small">Publicada el ${escapeHTML(dateFmt(pubs.faith.published_at))} · ${respOf(pubs.faith).length} respuestas</p>`:""}
+ <label>Título<input name="title" required maxlength="80" value="${v_(d,"title")}"></label>
+ <div class="row"><label>Frase bíblica<input name="verse" maxlength="200" value="${v_(d,"verse")}"></label><label>Cita<input name="ref" maxlength="40" placeholder="Ej. Mc 5, 36" value="${v_(d,"ref")}"></label></div>
+ <label>Reflexión<textarea name="body" maxlength="1500">${v_(d,"body")}</textarea></label>
+ <label>💭 Me pregunto<input name="question" maxlength="200" value="${v_(d,"question")}"></label>
+ <label>🤍 Un momento personal<textarea name="personal" maxlength="600">${v_(d,"personal")}</textarea></label>
+ <label>🎯 Mi misión<input name="mission" maxlength="300" value="${v_(d,"mission")}"></label>
+ ${pubButtons("faith")}</form>`}
+function discoverForm(){const d=pubs.discover&&pubs.discover.data,w=(d&&d.weeks)||[];return `<form class="card form" id="discoverForm"><h3>🕊️ Tema del mes</h3>${pubs.discover?`<p class="small">Publicado el ${escapeHTML(dateFmt(pubs.discover.published_at))} · ${respOf(pubs.discover).length} respuestas</p>`:""}
+ <div class="row"><label>Tema<input name="topic" required maxlength="60" value="${v_(d,"topic")}"></label><label>Bajada<input name="subtitle" maxlength="120" value="${v_(d,"subtitle")}"></label></div>
+ ${[0,1,2,3].map(i=>`<p class="panel-sub">Semana ${i+1}</p><label>Título<input name="w${i}title" maxlength="80" value="${v_(w[i],"title")}"></label><label>De qué se trata<textarea name="w${i}desc" maxlength="400" style="min-height:60px">${v_(w[i],"desc")}</textarea></label><label>Para pensar<input name="w${i}think" maxlength="200" value="${v_(w[i],"think")}"></label>`).join("")}
+ <label>Opciones de “Me quedo con...” (una por renglón, máximo 10)<textarea name="options" maxlength="600">${escapeHTML(((d&&d.options)||[]).join("\n"))}</textarea></label>
+ ${pubButtons("discover")}</form>`}
+$("#panelBody").addEventListener("submit",async ev=>{
+ const f=ev.target;if(f.id!=="faithForm"&&f.id!=="discoverForm")return;ev.preventDefault();
+ const fd=new FormData(f),g=k=>String(fd.get(k)||"").trim(),b=ev.submitter,kind=f.id==="faithForm"?"faith":"discover",mode=(b&&b.value)||"new";
+ const data=kind==="faith"?Object.fromEntries(["title","verse","ref","body","question","personal","mission"].map(k=>[k,g(k)]))
+  :{topic:g("topic"),subtitle:g("subtitle"),weeks:[0,1,2,3].map(i=>({title:g(`w${i}title`),desc:g(`w${i}desc`),think:g(`w${i}think`)})).filter(w=>w.title),
+    options:[...new Set(g("options").split("\n").map(s=>s.trim().slice(0,60)).filter(Boolean))].slice(0,10)};
+ if(mode==="new"&&pubs[kind]&&!confirm("¿Publicar como nueva? Las respuestas de la anterior dejan de mostrarse."))return;
+ f.querySelectorAll("button").forEach(x=>x.disabled=true);
+ const r=mode==="update"&&pubs[kind]?await sb.from("publications").update({data}).eq("id",pubs[kind].id):await sb.from("publications").insert({kind,data});
+ if(r.error){toast(errMsg(r.error));f.querySelectorAll("button").forEach(x=>x.disabled=false);return}
+ toast(mode==="update"?"Cambios guardados":"¡Publicado!");await refresh();renderPanel();
+});
 $("#panelBody").addEventListener("click",async ev=>{
  const b=ev.target.closest("[data-act]");if(!b)return;const act=b.dataset.act,id=b.dataset.id;let r;b.disabled=true;
  if(act==="approve"||act==="reject")r=await sb.from("profiles").update({status:act==="approve"?"aprobado":"rechazado"}).eq("id",id);
@@ -330,8 +393,6 @@ $("#modalContent").addEventListener("submit",async e=>{
 $("#closeModal").onclick=closeModal;$("#modalBackdrop").onclick=e=>{if(e.target.id==="modalBackdrop")closeModal()};
 $("#profileBtn").onclick=()=>openModal("Mi perfil",`<form class="form" id="profileForm"><label>¿Cómo te llamás?<input name="name" maxlength="35" required value="${escapeHTML(me?me.name:"")}"></label><p class="small">Este nombre se muestra en las notitas que compartas.</p><div class="modal-actions"><button class="btn">Guardar</button></div></form>`);
 $("#logoutBtn").onclick=logout;
-$("#saveFaith").onclick=()=>{let v=$("#faithWord").value.trim();if(!v){toast("Escribí una palabra primero");return}$("#faithThanks").textContent="Gracias por compartir: “"+v+"”. En esta demo queda visible en este dispositivo.";$("#faithWord").value=""};
-$("#saveDiscover").onclick=()=>{let v=$("#donBoscoChoice").value;if(!v){toast("Elegí una idea primero");return}$("#discoverThanks").textContent="¡Gracias! Te quedás con: "+v+". En esta demo la respuesta queda en este dispositivo."};
 document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.goto)));
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 boot().catch(e=>{console.error(e);gate('<div class="info">No pudimos conectar. Revisá tu conexión y recargá la página.</div>')});
